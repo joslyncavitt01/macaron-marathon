@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macaron Marathon Run of Show</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 3px solid #667eea;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .nav-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .day-section {
+            margin-bottom: 60px;
+            border-left: 4px solid #667eea;
+            padding-left: 30px;
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px 30px;
+            margin: 0 0 30px -34px;
+            border-radius: 0 12px 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-title {
+            font-size: 2em;
+            font-weight: 300;
+        }
+
+        .day-time {
+            font-size: 1.1em;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .recipe-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .recipe-card:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .recipe-title {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .recipe-yield {
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+        }
+
+        .ingredients {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .ingredients h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .ingredient-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+        }
+
+        .ingredient-item {
+            display: flex;
+            align-items: center;
+            padding: 8px 0;
+        }
+
+        .ingredient-checkbox {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .ingredient-text {
+            flex: 1;
+        }
+
+        .ingredient-amount {
+            font-weight: 600;
+            color: #667eea;
+            margin-right: 8px;
+        }
+
+        .instructions {
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .step:hover {
+            background: #f0f4ff;
+        }
+
+        .step-checkbox {
+            margin-right: 15px;
+            margin-top: 4px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .timeline {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .timeline-time {
+            font-weight: 600;
+            color: #667eea;
+            width: 120px;
+            flex-shrink: 0;
+        }
+
+        .timeline-task {
+            flex: 1;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .note-title {
+            font-weight: 600;
+            color: #856404;
+            margin-bottom: 5px;
+        }
+
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #0c5460;
+            margin-bottom: 5px;
+        }
+
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            margin: 40px 0;
+            border-radius: 2px;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        .batch-tracker {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .batch-box {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .batch-box:hover {
+            border-color: #667eea;
+            transform: scale(1.05);
+        }
+
+        .batch-box.completed {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .flavor-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .french75 {
+            background: #fff9c4;
+            color: #7b6b00;
+        }
+
+        .pear {
+            background: #c8e6c9;
+            color: #2e7d32;
+        }
+
+        .pomegranate {
+            background: #f8bbd0;
+            color: #880e4f;
+        }
+
+        @media print {
+            .nav-btn, nav {
+                display: none;
+            }
+            .recipe-card {
+                page-break-inside: avoid;
+            }
+        }
+
+        .shopping-list {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .shopping-category {
+            margin-bottom: 25px;
+        }
+
+        .shopping-category h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 8px;
+        }
+
+        .shopping-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .shopping-checkbox {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .timer-container {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+        }
+
+        .timer-display {
+            font-size: 1.8em;
+            font-weight: 600;
+            min-width: 120px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+
+        .timer-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .timer-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.2s;
+        }
+
+        .timer-btn:hover {
+            background: #f0f4ff;
+            transform: scale(1.05);
+        }
+
+        .timer-btn:active {
+            transform: scale(0.95);
+        }
+
+        .timer-btn.active {
+            background: #4ade80;
+            color: white;
+        }
+
+        .timer-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-right: 10px;
+        }
+
+        .timer-alert {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            z-index: 2000;
+            text-align: center;
+            display: none;
+        }
+
+        .timer-alert.show {
+            display: block;
+            animation: popIn 0.3s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0;
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .timer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .timer-overlay.show {
+            display: block;
+        }
+
+        .alert-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .alert-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .alert-message {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .alert-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .alert-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .quick-timer-panel {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+            z-index: 1000;
+            min-width: 300px;
+            border: 2px solid #667eea;
+        }
+
+        .quick-timer-header {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quick-timer-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .quick-timer-input input {
+            flex: 1;
+            padding: 8px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .quick-timer-input input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .preset-timers {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            background: #f0f4ff;
+            color: #667eea;
+            border: 1px solid #667eea;
+            padding: 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .minimize-btn {
+            background: #f0f4ff;
+            color: #667eea;
+            border: none;
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .minimize-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .quick-timer-panel.minimized {
+            padding: 12px 16px;
+            min-width: auto;
+        }
+
+        .quick-timer-panel.minimized .quick-timer-content {
+            display: none;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Macaron Marathon</h1>
+            <p class="subtitle">Holiday Party Edition • 180 Macarons • 3 Flavors</p>
+        </header>
+
+        <nav>
+            <button class="nav-btn" onclick="scrollToSection('overview')">Overview</button>
+            <button class="nav-btn" onclick="scrollToSection('shopping')">Shopping List</button>
+            <button class="nav-btn" onclick="scrollToSection('day-3')">Day -3</button>
+            <button class="nav-btn" onclick="scrollToSection('day-2')">Day -2</button>
+            <button class="nav-btn" onclick="scrollToSection('day-1')">Day -1</button>
+            <button class="nav-btn" onclick="scrollToSection('day-0')">Event Day</button>
+            <button class="nav-btn" onclick="saveProgress()">💾 Save Progress</button>
+            <button class="nav-btn" onclick="resetProgress()">🔄 Reset</button>
+        </nav>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview">
+                <h2 style="font-size: 2.5em; color: #667eea; margin-bottom: 30px;">Marathon Overview</h2>
+                
+                <div class="recipe-card">
+                    <h3 style="color: #764ba2; font-size: 1.5em; margin-bottom: 20px;">The Three Flavors</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #fff9c4;">
+                            <span class="flavor-badge french75">French 75</span>
+                            <p style="margin-top: 10px;"><strong>Shell:</strong> Plain (uncolored)</p>
+                            <p><strong>Filling:</strong> Juniper-infused German buttercream with champagne reduction + tiny Meyer lemon curd center</p>
+                            <p><strong>Count:</strong> 60 macarons (120 shells)</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #c8e6c9;">
+                            <span class="flavor-badge pear">Pear & Almond</span>
+                            <p style="margin-top: 10px;"><strong>Shell:</strong> Plain (uncolored)</p>
+                            <p><strong>Filling:</strong> Almond praliné French buttercream + frozen pear pâte de fruit coin</p>
+                            <p><strong>Count:</strong> 60 macarons (120 shells)</p>
+                        </div>
+                        <div style="background: white; padding: 20px; border-radius: 8px; border: 2px solid #f8bbd0;">
+                            <span class="flavor-badge pomegranate">Pomegranate & Pink Pepper</span>
+                            <p style="margin-top: 10px;"><strong>Shell:</strong> Plain (uncolored), hand-painted with dusty rose cocoa butter</p>
+                            <p><strong>Filling:</strong> Pink peppercorn Swiss meringue buttercream + pomegranate molasses dot</p>
+                            <p><strong>Count:</strong> 60 macarons (120 shells)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="note">
+                    <div class="note-title">🎯 Total Production</div>
+                    180 macarons = 360 shells (12 batches of 60 shells each, 30 macs per batch)
+                </div>
+
+                <div class="tip">
+                    <div class="tip-title">⏱️ Timer Features</div>
+                    <strong>Built-in timers throughout the document:</strong>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li><strong>Embedded Timers</strong> - Key steps have built-in timers (toasting, resting, baking, steeping)</li>
+                        <li><strong>Quick Timer Panel</strong> - Bottom right corner for custom timers (minimizable with − button)</li>
+                        <li><strong>Preset Times</strong> - Quick access to common durations (10, 15, 25, 30 min)</li>
+                        <li><strong>Visual Alerts</strong> - Pop-up notifications with sound when timers complete</li>
+                        <li><strong>Browser Notifications</strong> - Get alerts even when tab is in background (grant permission when prompted)</li>
+                        <li><strong>Auto-Save</strong> - Timer states save every 10 seconds</li>
+                    </ul>
+                    Click "Allow" when prompted for notifications to get timer alerts even when working in other tabs!
+                </div>
+
+                <div class="recipe-card">
+                    <h3 style="color: #764ba2; font-size: 1.5em; margin-bottom: 20px;">Timeline at a Glance</h3>
+                    <table>
+                        <tr>
+                            <th>Day</th>
+                            <th>Active Time</th>
+                            <th>Key Tasks</th>
+                        </tr>
+                        <tr>
+                            <td><strong>Day -3</strong></td>
+                            <td>2–2.5 hours</td>
+                            <td>Almond praliné paste, pomegranate juice, pomegranate molasses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day -2</strong></td>
+                            <td>4.5–5 hours</td>
+                            <td>Pear pâte de fruit (×2), Meyer lemon curd, reductions & infusions, gear staging, <strong>age egg whites, dry & double-sift almond flour</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day -1</strong></td>
+                            <td>7–8 hours</td>
+                            <td>12 batches of shells (using aged whites & dried almond flour), 3 buttercreams, assembly of all 180 macs, overnight maturation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Day 0</strong></td>
+                            <td>2–3 hours</td>
+                            <td>Tempering, hand-painting, gold leaf, delivery & staging</td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- SHOPPING LIST -->
+            <section id="shopping">
+                <h2 style="font-size: 2.5em; color: #667eea; margin-bottom: 30px;">Complete Shopping List</h2>
+                
+                <div class="shopping-list">
+                    <div class="shopping-category">
+                        <h3>🥜 Nuts & Dry Ingredients</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">1680g</span> Almond flour (for shells)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">200g</span> Whole almonds (for praliné)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">2.8g × 2</span> Pectin NH (for pâte de fruit)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🍬 Sugars & Sweeteners</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">1500g</span> Powdered sugar (for shells)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">1260g+</span> Granulated sugar (shells, praliné, syrups, BC)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">10g</span> Glucose syrup (optional for praliné)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">36g × 2</span> Glucose (for pâte de fruit)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🥚 Eggs & Dairy</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">1200g</span> Egg whites (for shells - about 36-40 large egg whites) <strong>← Age these on Day -2!</strong></span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~200g</span> Egg yolks (for curds & buttercreams - about 10-12 yolks)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">50g</span> Whole egg (for lemon curd - about 1 large egg)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">240g</span> Whole milk (for juniper infusion)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~680g</span> Unsalted butter (for all buttercreams & curd)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">20g</span> Cocoa butter (for lemon curd)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🍋 Citrus & Fresh Ingredients</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">3–4</span> Meyer lemons (90g juice + zest)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">2–3</span> Regular lemons (for pâte de fruit & molasses)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">5–6</span> Large pomegranates</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">240g × 2</span> Smooth pear purée</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🍾 Beverages & Alcohol</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~200g</span> Champagne (for reduction)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">20g</span> Additional champagne (optional for curd)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🌿 Spices & Seasonings</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~2g</span> Crushed juniper berries</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~0.8g</span> Crushed pink peppercorns</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">~3g</span> Fine sea salt (for praliné & pinches)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span><span class="ingredient-amount">5–8g</span> Neutral oil (for praliné if needed)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🎨 Decorating & Finishing</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Gold leaf sheets (micro accents)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Dusty rose cocoa butter paint (for pomegranate shells)</span>
+                        </div>
+                    </div>
+
+                    <div class="shopping-category">
+                        <h3>🔧 Equipment Check</h3>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Piping tips #10–12</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Silpat mats</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Macaron templates/baking sheets</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>8-10mm round cutter (for pâte de fruit)</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Cheesecloth & coffee filters</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Candy thermometer</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Food processor</span>
+                        </div>
+                        <div class="shopping-item">
+                            <input type="checkbox" class="shopping-checkbox" onchange="saveProgress()">
+                            <span>Stand mixer</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- DAY -3 -->
+            <section id="day-3" class="day-section">
+                <div class="day-header">
+                    <div class="day-title">Day -3: Shelf-Stable Builds</div>
+                    <div class="day-time">2–2.5 hours active</div>
+                </div>
+
+                <!-- Almond Praliné Paste -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Almond Praliné Paste</div>
+                        <div class="recipe-yield">Yield: ~330-360g</div>
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">200g</span> whole almonds
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">200g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">20g</span> water
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">10g</span> glucose syrup (optional)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">1g</span> fine sea salt
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">5–8g</span> neutral oil (if needed)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">
+                                Preheat oven to 320°F (160°C). Spread almonds on a baking sheet and toast for 10-12 minutes until fragrant and lightly golden. Set aside.
+                                <div class="timer-container" data-timer-id="timer-0">
+                                    <span class="timer-label">⏱️ Toast Timer:</span>
+                                    <div class="timer-display" id="display-timer-0">10:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-0" onclick="startTimer('timer-0')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-0')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">In a heavy-bottomed saucepan, combine sugar, water, and optional glucose. Cook over medium-high heat without stirring until it reaches 185-190°C (deep amber color).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Remove from heat and immediately stir in the salt and toasted almonds until well coated.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Pour mixture onto a Silpat mat in a thin layer. Let cool completely until hard and brittle.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Break brittle into chunks and process in a food processor, scraping down sides frequently, until it becomes a glossy, smooth paste (about 5-10 minutes). Add neutral oil 1-2g at a time if needed to achieve smooth consistency.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Transfer to a jar and store in a cool, dark place.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pomegranate Juice -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Pomegranate Juice</div>
+                        <div class="recipe-yield">Yield: ~500g</div>
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">5–6</span> large pomegranates
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">10g</span> lemon juice (2g per 100g juice)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Fill a large bowl with cold water. Score pomegranates and break them open underwater to release the arils. The pith will float while the arils sink.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Skim off and discard the white pith. Drain the arils in a colander.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Place arils in a blender and pulse BRIEFLY (2-3 pulses) to break them open—do not purée the seeds as they will make the juice bitter.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Strain through cheesecloth, squeezing gently to extract juice. For an extra-clear juice, strain again through a coffee filter.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Add 2g lemon juice per 100g pomegranate juice (approximately 10g total). Chill immediately.</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-title">💡 Pro Tip</div>
+                        Reserve 500g juice for the molasses. Any extra can be enjoyed as a drink!
+                    </div>
+                </div>
+
+                <!-- Pomegranate Molasses -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Pomegranate Molasses</div>
+                        <div class="recipe-yield">Yield: ~100-120g</div>
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">500g</span> pomegranate juice (from above)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">40–60g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">10–12g</span> lemon juice
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">In a wide, heavy-bottomed saucepan, combine pomegranate juice, sugar, and lemon juice.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Bring to a gentle simmer over medium heat, then reduce heat to low.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Simmer gently, stirring occasionally, until reduced to about 100-120g. This will take 45-60 minutes. The molasses should be glossy and coat the back of a spoon.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Let cool completely, then transfer to a jar and refrigerate.</div>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">⚠️ Important</div>
+                        Don't over-reduce—it will thicken more as it cools. You can always loosen it with simple syrup later if needed for piping.
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- DAY -2 -->
+            <section id="day-2" class="day-section">
+                <div class="day-header">
+                    <div class="day-title">Day -2: Set Components, Infusions & Shell Prep</div>
+                    <div class="day-time">4.5–5 hours active</div>
+                </div>
+
+                <!-- Pear Pâte de Fruit -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Pear Pâte de Fruit</div>
+                        <div class="recipe-yield">Make 2 batches (for 120 coins)</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 Recipe Per Batch</div>
+                        Each batch makes 60 coins. Make this recipe TWICE.
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients (per batch)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">240g</span> smooth pear purée
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">2.8g</span> pectin NH
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">34g</span> granulated sugar (Sugar A, for pectin)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">210g</span> granulated sugar (Sugar B)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">36g</span> glucose syrup
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">6g</span> lemon juice
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions (repeat for second batch)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Pre-mix the pectin NH with Sugar A (34g) in a small bowl. Set aside.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">In a heavy-bottomed saucepan, warm the pear purée over medium heat until it begins to steam.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Whisk in the pectin-sugar mixture (Sugar A) vigorously to prevent lumps.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Add Sugar B and glucose syrup. Bring to a boil, stirring constantly.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Cook to 106-107°C, stirring frequently to prevent scorching.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Remove from heat and stir in lemon juice.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">7</div>
+                            <div class="step-text">Pour immediately into a frame or onto a Silpat-lined sheet pan to a depth of 3-4mm. Let set at room temperature (about 2 hours).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">8</div>
+                            <div class="step-text">Once set, punch out 8-10mm coins using a round cutter. You need 60 coins per batch (120 total).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">9</div>
+                            <div class="step-text">Freeze the coins on a parchment-lined sheet tray. Keep frozen until assembly.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Meyer Lemon Curd -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Meyer Lemon Curd (Cocoa Butter Set)</div>
+                        <div class="recipe-yield">One batch for 60</div>
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">90g</span> Meyer lemon juice (freshly squeezed)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">115g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">80g</span> egg yolks
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">50g</span> whole egg
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">90g</span> unsalted butter
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">20g</span> cocoa butter
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">20g</span> champagne reduction (optional)
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">In a medium saucepan, whisk together Meyer lemon juice, sugar, egg yolks, and whole egg.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Cook over medium heat, stirring constantly with a silicone spatula or wooden spoon, until mixture thickens and reaches 82-84°C.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Remove from heat. Add butter and cocoa butter (and optional champagne reduction), stirring until completely melted and incorporated.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Blend with an immersion blender for 30 seconds to emulsify and create a silky texture.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Strain through a fine-mesh sieve into a clean bowl.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Cover surface directly with plastic wrap to prevent a skin from forming. Chill overnight in the refrigerator.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reductions and Infusions -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Reductions, Infusions & Syrups</div>
+                        <div class="recipe-yield">Components for buttercreams</div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Champagne Reduction</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Pour approximately 200g champagne into a small saucepan.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Simmer over medium heat until reduced to 40-50g (about 75% reduction). It should be syrupy but not thick.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Cool completely and transfer to a labeled container. Refrigerate.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Juniper-Milk Infusion (for German BC)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Measure 240g whole milk into a small saucepan.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Crush approximately 2.0g juniper berries lightly with the back of a knife or in a mortar and pestle.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Heat milk to 60°C, add crushed juniper, cover, and remove from heat.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">
+                                Steep for 25-30 minutes, covered.
+                                <div class="timer-container" data-timer-id="timer-1">
+                                    <span class="timer-label">⏱️ Steep Timer:</span>
+                                    <div class="timer-display" id="display-timer-1">25:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-1" onclick="startTimer('timer-1')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-1')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Strain through a coffee filter to remove all juniper debris. Chill immediately.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Pink Peppercorn Syrup (for SMBC)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Combine 80g water and 80g sugar in a small saucepan. Warm over low heat, stirring until sugar dissolves completely.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Remove from heat. Crush 0.8g pink peppercorns lightly and add to the warm syrup.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">
+                                Maintain at approximately 60°C for 25 minutes (use low heat if needed, but don't boil).
+                                <div class="timer-container" data-timer-id="timer-2">
+                                    <span class="timer-label">⏱️ Steep Timer:</span>
+                                    <div class="timer-display" id="display-timer-2">25:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-2" onclick="startTimer('timer-2')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-2')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Strain through a coffee filter to remove all peppercorn debris. Chill completely.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shell Prep -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Shell Prep for Tomorrow</div>
+                        <div class="recipe-yield">Critical Day -1 prep!</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 Why This Matters</div>
+                        Aged egg whites and dried almond flour create more stable meringue and better texture in your shells.
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Age Egg Whites</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Separate 1200g egg whites into a clean container. You need 100g per batch × 12 batches.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Cover loosely with plastic wrap (poke a few holes) or use a lid slightly ajar to allow air circulation.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Refrigerate overnight. The proteins will relax, making for a more stable meringue tomorrow.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Tomorrow morning (Day -1), bring to room temperature 1-2 hours before using.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Dry Almond Flour</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Measure out 1680g almond flour (140g × 12 batches) into a large bowl or multiple baking sheets.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">
+                                Spread almond flour in a thin, even layer on parchment-lined baking sheets. Bake at 200°F (93°C) for 10 minutes to remove excess moisture.
+                                <div class="timer-container" data-timer-id="timer-7">
+                                    <span class="timer-label">⏱️ Dry Timer:</span>
+                                    <div class="timer-display" id="display-timer-7">10:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-7" onclick="startTimer('timer-7')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-7')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Let cool completely at room temperature (about 20-30 minutes).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Store in an airtight container overnight to prevent moisture reabsorption.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Prepare TPT (Tant Pour Tant - "as much for as much")</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">For each batch tomorrow, you'll need 140g dried almond flour + 125g powdered sugar = 265g TPT per batch.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">
+                                <strong>Option A (Tonight):</strong> Pre-portion 12 individual batches into labeled containers or bags:
+                                <ul style="margin-top: 10px; padding-left: 20px;">
+                                    <li>Batches 1-4: "French 75" (140g almond + 125g powdered sugar each)</li>
+                                    <li>Batches 5-8: "Pear & Almond" (same)</li>
+                                    <li>Batches 9-12: "Pomegranate" (same)</li>
+                                </ul>
+                                Double-sift each portion into its container for tomorrow.
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">
+                                <strong>Option B (Tomorrow):</strong> Store dried almond flour and powdered sugar separately. Tomorrow, measure and double-sift as you make each batch.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-title">💡 Pro Tip: Double Sifting</div>
+                        Sifting the TPT twice (almond flour + powdered sugar together) removes lumps and aerates the mixture, leading to smoother shells with better feet. Do this either tonight (Option A) or tomorrow as part of each batch prep.
+                    </div>
+                </div>
+
+                <!-- Gear Staging -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Gear Staging Checklist</div>
+                        <div class="recipe-yield">Prepare for Day -1</div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Equipment to Stage</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Piping tips #10-12 (clean and ready)</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Multiple piping bags</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Silpat mats or parchment with macaron templates</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Multiple baking sheets/trays</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Cooling racks</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Gold leaf sheets (accessible)</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Cocoa butter paints (if painting shells)</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Storage containers for assembled macarons</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- DAY -1 -->
+            <section id="day-1" class="day-section">
+                <div class="day-header">
+                    <div class="day-title">Day -1: Shell Production, Buttercreams & Assembly</div>
+                    <div class="day-time">7–8 hours active (THE BIG DAY!)</div>
+                </div>
+
+                <div class="note">
+                    <div class="note-title">🎯 Today's Goal</div>
+                    Produce 360 shells (12 batches), make 3 buttercreams, assemble all 180 macarons, and mature overnight.
+                </div>
+
+                <!-- Base Shell Recipe -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Base Macaron Shell Recipe</div>
+                        <div class="recipe-yield">1 batch = 60 shells (30 macs)</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 You'll Make This 12 Times Today</div>
+                        4 batches French 75 → 4 batches Pear & Almond → 4 batches Pomegranate & Pink Pepper
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients (per batch)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">140g</span> almond flour
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">125g</span> powdered sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">100g</span> egg whites (aged, room temp)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">105g</span> granulated sugar
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text"><strong>Mise en place:</strong> If you pre-portioned and double-sifted TPT yesterday, have your batch ready. Otherwise, sift together almond flour and powdered sugar TWICE now. Have room-temperature aged egg whites (from Day -2) and granulated sugar ready. Line two trays with Silpat or parchment.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text"><strong>T+00:00 - Meringue:</strong> In stand mixer with whisk attachment, begin whipping aged egg whites on medium speed. When foamy, gradually add granulated sugar. Increase to medium-high and whip to stiff, glossy peaks (about 5-7 minutes total).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text"><strong>T+00:10 - Macaronage:</strong> Add double-sifted TPT (dry ingredients) all at once. Fold with a flexible spatula using a "J" motion, scraping the bottom and sides. Fold until batter flows like lava and forms a ribbon that settles back in 10-15 seconds. Don't overmix!</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text"><strong>T+00:15 - Pipe:</strong> Transfer batter to piping bag with round tip (#10-12). Pipe 60 circles onto both trays (30 per tray), holding bag perpendicular to the surface. Release pressure before lifting to avoid peaks.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text"><strong>T+00:20 - De-bubble:</strong> Firmly tap each tray on counter 3-4 times to release air bubbles. Pop any remaining bubbles with a toothpick.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">
+                                <strong>T+00:25-00:55 - Rest:</strong> Let shells rest uncovered for 30 minutes until they form a dry skin. Touch gently—they should not stick to your finger.
+                                <div class="timer-container" data-timer-id="timer-3">
+                                    <span class="timer-label">⏱️ Rest Timer:</span>
+                                    <div class="timer-display" id="display-timer-3">30:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-3" onclick="startTimer('timer-3')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-3')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">7</div>
+                            <div class="step-text">
+                                <strong>T+00:55 - Bake Tray A:</strong> Preheat oven to 285°F (140°C). Bake first tray for 15 minutes. Shells should have developed feet and be firm to touch.
+                                <div class="timer-container" data-timer-id="timer-4">
+                                    <span class="timer-label">⏱️ Bake Tray A:</span>
+                                    <div class="timer-display" id="display-timer-4">15:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-4" onclick="startTimer('timer-4')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-4')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">8</div>
+                            <div class="step-text">
+                                <strong>T+01:10 - Bake Tray B:</strong> Remove Tray A to cooling rack. Immediately bake Tray B for 15 minutes.
+                                <div class="timer-container" data-timer-id="timer-5">
+                                    <span class="timer-label">⏱️ Bake Tray B:</span>
+                                    <div class="timer-display" id="display-timer-5">15:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-5" onclick="startTimer('timer-5')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-5')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">9</div>
+                            <div class="step-text"><strong>T+01:25 - Cool & Pair:</strong> Let shells cool completely on trays (about 20 minutes). Gently peel from mat and match shells by size into pairs.</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-title">⏱️ Efficiency Tip</div>
+                        While Tray A bakes, start whipping the next batch. Pipe immediately after Tray B goes in so resting aligns with the next bake cycle. Aim for ~1h45m per 60 shells.
+                    </div>
+                </div>
+
+                <!-- Shell Batch Tracker -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Shell Production Tracker</div>
+                        <div class="recipe-yield">12 batches total - Click boxes when complete</div>
+                    </div>
+
+                    <h3 style="color: #7b6b00; margin: 20px 0 10px;">French 75 Shells (4 batches)</h3>
+                    <div class="batch-tracker">
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 1</div>
+                            <div class="flavor-badge french75">French 75</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 2</div>
+                            <div class="flavor-badge french75">French 75</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 3</div>
+                            <div class="flavor-badge french75">French 75</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 4</div>
+                            <div class="flavor-badge french75">French 75</div>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #2e7d32; margin: 20px 0 10px;">Pear & Almond Shells (4 batches)</h3>
+                    <div class="batch-tracker">
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 5</div>
+                            <div class="flavor-badge pear">Pear & Almond</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 6</div>
+                            <div class="flavor-badge pear">Pear & Almond</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 7</div>
+                            <div class="flavor-badge pear">Pear & Almond</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 8</div>
+                            <div class="flavor-badge pear">Pear & Almond</div>
+                        </div>
+                    </div>
+
+                    <h3 style="color: #880e4f; margin: 20px 0 10px;">Pomegranate & Pink Pepper Shells (4 batches)</h3>
+                    <div class="batch-tracker">
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 9</div>
+                            <div class="flavor-badge pomegranate">Pomegranate</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 10</div>
+                            <div class="flavor-badge pomegranate">Pomegranate</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 11</div>
+                            <div class="flavor-badge pomegranate">Pomegranate</div>
+                        </div>
+                        <div class="batch-box" onclick="toggleBatch(this)">
+                            <div style="font-size: 1.5em; margin-bottom: 5px;">Batch 12</div>
+                            <div class="flavor-badge pomegranate">Pomegranate</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- French 75 German Buttercream -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">French 75 German Buttercream</div>
+                        <div class="recipe-yield">Make 2 "per-30" batches</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 Batch Strategy</div>
+                        This recipe makes enough for 30 macarons. Make it TWICE for all 60 French 75 macarons.
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Pastry Cream Base (per batch, makes filling for 30 macs)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">120g</span> juniper-infused milk (from Day -2)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">30g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">2</span> egg yolks (about 40g)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">10g</span> cornstarch
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 style="margin-top: 20px;">Buttercream Finish (per batch)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">120g</span> unsalted butter (room temp)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">12-16g</span> champagne reduction (from Day -2)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">Zest of ½</span> Meyer lemon
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">Pinch</span> fine sea salt
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions (repeat for second batch)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text"><strong>Make pastry cream:</strong> In a bowl, whisk together egg yolks, sugar, and cornstarch until smooth.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Heat juniper-infused milk in a saucepan until steaming. Slowly pour hot milk into yolk mixture while whisking constantly.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Return mixture to saucepan. Cook over medium heat, whisking constantly, until thickened and reaches 90-92°C (about 2-3 minutes after it starts to bubble).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Transfer to a shallow container, cover surface with plastic wrap, and chill in an ice bath or refrigerator until completely cold (at least 1 hour).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text"><strong>Finish buttercream:</strong> Beat room-temperature butter in stand mixer until light and fluffy (2-3 minutes).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Add cold pastry cream a spoonful at a time, beating well after each addition until smooth and creamy.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">7</div>
+                            <div class="step-text">Beat in champagne reduction, Meyer lemon zest, and a pinch of salt. Mix until fully incorporated.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">8</div>
+                            <div class="step-text">Hold at 18-20°C. If too soft, briefly chill then re-paddle until smooth and pipeable.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pear & Almond French Buttercream -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Pear & Almond French Buttercream</div>
+                        <div class="recipe-yield">Make 2 "per-30" batches</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 Batch Strategy</div>
+                        This recipe makes enough for 30 macarons. Make it TWICE for all 60 Pear & Almond macarons.
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients (per batch, makes filling for 30 macs)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">50g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">15g</span> water
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">2</span> egg yolks (about 40g)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">120g</span> unsalted butter (room temp)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">45-55g</span> almond praliné paste (from Day -3)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">Pinch</span> fine sea salt
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions (repeat for second batch)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Place egg yolks in the bowl of a stand mixer fitted with whisk attachment. Begin whipping on medium speed.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Combine sugar and water in a small saucepan. Cook over medium-high heat without stirring until it reaches 118°C (soft ball stage).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">With mixer running on medium speed, carefully pour hot syrup down the side of the bowl into the whipping yolks (avoid the whisk to prevent splashing).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Increase speed to medium-high and continue whipping until the mixture is pale, tripled in volume, and completely cool to the touch (about 5-8 minutes).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">With mixer on medium speed, add butter one tablespoon at a time, beating well after each addition. The mixture may look broken at first but will come together.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Once all butter is incorporated and buttercream is smooth, fold in 45-55g almond praliné paste and a pinch of salt by hand or on low speed until evenly distributed.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">7</div>
+                            <div class="step-text">Hold at 18-20°C. If too soft, briefly chill then re-paddle until smooth and pipeable.</div>
+                        </div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📊 Praliné Distribution</div>
+                        You'll use 90-110g total praliné across both batches. Adjust to taste—more praliné = stronger almond flavor.
+                    </div>
+                </div>
+
+                <!-- Pomegranate Swiss Meringue Buttercream -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Pomegranate & Pink Pepper Swiss Meringue Buttercream</div>
+                        <div class="recipe-yield">Make 2 "per-30" batches</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">📋 Batch Strategy</div>
+                        This recipe makes enough for 30 macarons. Make it TWICE for all 60 Pomegranate macarons.
+                    </div>
+
+                    <div class="ingredients">
+                        <h3>Ingredients (per batch, makes filling for 30 macs)</h3>
+                        <div class="ingredient-list">
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">2</span> egg whites (about 60g)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">60g</span> granulated sugar
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">120g</span> unsalted butter (room temp, cubed)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">10-14g</span> pink peppercorn syrup (from Day -2)
+                                </div>
+                            </div>
+                            <div class="ingredient-item">
+                                <input type="checkbox" class="ingredient-checkbox" onchange="saveProgress()">
+                                <div class="ingredient-text">
+                                    <span class="ingredient-amount">Pinch</span> fine sea salt
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Instructions (repeat for second batch)</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Combine egg whites and sugar in the bowl of a stand mixer (or a heatproof bowl). Place over a pot of simmering water (double boiler).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Whisk constantly until the mixture reaches 71°C and sugar is completely dissolved (mixture should feel smooth between your fingers, not grainy).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Transfer to stand mixer fitted with whisk attachment. Whip on high speed until stiff, glossy peaks form and the bowl is cool to the touch (about 8-10 minutes).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Switch to paddle attachment. With mixer on medium speed, add butter one piece at a time, beating well after each addition. Don't panic if it looks curdled—keep beating and it will come together!</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Once all butter is incorporated and buttercream is silky smooth, beat in pink peppercorn syrup and salt on low speed until evenly distributed.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Hold at 18-20°C. If too soft, briefly chill then re-paddle until smooth and pipeable.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- Assembly Instructions -->
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Assembly Instructions</div>
+                        <div class="recipe-yield">~45-55 minutes per flavor (60 macs each)</div>
+                    </div>
+
+                    <div class="note">
+                        <div class="note-title">🎯 Assembly Order</div>
+                        Assemble by flavor to keep fillings fresh and prevent cross-contamination: Pear & Almond → French 75 → Pomegranate & Pink Pepper
+                    </div>
+
+                    <div class="instructions">
+                        <h3><span class="flavor-badge pear">Pear & Almond Assembly (60 macs)</span></h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Fill a piping bag fitted with a medium round tip with almond praliné French buttercream.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Pipe a ring of buttercream (~3.7g) around the edge of one shell, leaving the center hollow.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Place one frozen pear pâte de fruit coin in the center of the buttercream ring.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Top with matching shell, gently pressing and giving a slight quarter-turn to seal. Repeat for all 60.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions" style="margin-top: 30px;">
+                        <h3><span class="flavor-badge french75">French 75 Assembly (60 macs)</span></h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Fill a piping bag fitted with a medium round tip with French 75 German buttercream.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Pipe a ring of buttercream around the edge of one shell, leaving the center hollow.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Pipe a tiny dot (8-9mm diameter) of Meyer lemon curd in the center—don't overfill!</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Top with matching shell, gently pressing and giving a slight quarter-turn to seal. Repeat for all 60.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions" style="margin-top: 30px;">
+                        <h3><span class="flavor-badge pomegranate">Pomegranate & Pink Pepper Assembly (60 macs)</span></h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Fill a piping bag fitted with a medium round tip with pink peppercorn SMBC.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Pipe a ring of buttercream around the edge of one shell, leaving the center hollow.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Pipe a small dot of pomegranate molasses in the center. If molasses is too thick, thin with a tiny splash of simple syrup first.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Top with matching shell, gently pressing and giving a slight quarter-turn to seal. Repeat for all 60.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions" style="margin-top: 30px;">
+                        <h3>Final Steps</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Optional: Add micro gold leaf accents to select macarons tonight or save for tomorrow.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Place all assembled macarons in airtight containers, separating layers with parchment paper.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">✓</div>
+                            <div class="step-text">Refrigerate at 4°C for 24 hours to mature. This allows flavors to meld and shells to develop the perfect texture.</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-title">🎨 Gold Leaf Strategy</div>
+                        You can add gold leaf tonight or save it for Event Day morning for maximum shine!
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider"></div>
+
+            <!-- DAY 0 / EVENT DAY -->
+            <section id="day-0" class="day-section">
+                <div class="day-header">
+                    <div class="day-title">Day 0: Event Day</div>
+                    <div class="day-time">2–3 hours including delivery</div>
+                </div>
+
+                <div class="recipe-card">
+                    <div class="recipe-header">
+                        <div class="recipe-title">Event Day Timeline</div>
+                        <div class="recipe-yield">Final touches & delivery</div>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-time">T-3:00</div>
+                            <div class="timeline-task">Remove macarons from refrigerator (keep in closed containers)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">T-2:00</div>
+                            <div class="timeline-task">Begin tempering to room temperature (boxes still closed)</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">T-1:15</div>
+                            <div class="timeline-task">Open boxes and begin hand-painting pomegranate shells</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">T-0:45</div>
+                            <div class="timeline-task">Add final gold leaf accents</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">T-0:15</div>
+                            <div class="timeline-task">Pack for transport, load vehicle</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-time">Arrive</div>
+                            <div class="timeline-task">Arrive 75 minutes before service time</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Tempering Process</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">
+                                Remove macarons from refrigerator 45-60 minutes before opening containers. Keep boxes closed to prevent condensation from forming on shells.
+                                <div class="timer-container" data-timer-id="timer-6">
+                                    <span class="timer-label">⏱️ Temper Timer:</span>
+                                    <div class="timer-display" id="display-timer-6">50:00</div>
+                                    <div class="timer-buttons">
+                                        <button class="timer-btn" id="start-timer-6" onclick="startTimer('timer-6')">▶ Start</button>
+                                        <button class="timer-btn" onclick="resetTimer('timer-6')">↻ Reset</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Let containers sit at room temperature, sealed, allowing macarons to gradually warm up.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">After 45-60 minutes, carefully open containers. Shells should be at room temperature with no moisture on surfaces.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Hand-Painting Pomegranate Shells</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Warm dusty-rose cocoa butter paint to 31-33°C (it should be fluid but not hot).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Using a small food-safe brush, paint delicate strokes on the top surface of each pomegranate macaron shell.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Let cocoa butter set for 2-3 minutes before handling. The paint should set quickly at room temperature.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Paint all 60 pomegranate macarons using consistent placement and stroke style.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Gold Leaf Application</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Using clean tweezers or a dry brush, carefully lift tiny pieces of gold leaf.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Apply micro gold leaf accents to macarons using a consistent placement rule (e.g., upper right edge, center of painted area, etc.).</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Less is more—aim for elegant, subtle touches rather than full coverage.</div>
+                        </div>
+                    </div>
+
+                    <div class="instructions">
+                        <h3>Delivery & Staging</h3>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">1</div>
+                            <div class="step-text">Pack macarons carefully in transport containers with parchment between layers. Transport flat and stable.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">2</div>
+                            <div class="step-text">Arrive at venue 75 minutes before service time.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">3</div>
+                            <div class="step-text">Assemble display stand/tower in serving area.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">4</div>
+                            <div class="step-text">Arrange macarons: lightest color (French 75) on highest tier, deep pink (Pomegranate) on wider/lower tiers, Pear & Almond throughout.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">5</div>
+                            <div class="step-text">Place small flavor cards or tent cards identifying each variety.</div>
+                        </div>
+                        <div class="step">
+                            <input type="checkbox" class="step-checkbox" onchange="saveProgress()">
+                            <div class="step-number">6</div>
+                            <div class="step-text">Keep 10-15 pieces as back-stock in a clean container nearby for refilling during service.</div>
+                        </div>
+                    </div>
+
+                    <div class="tip">
+                        <div class="tip-title">📸 Photo Opportunity</div>
+                        Take photos of the display before service begins! Your hard work deserves documentation.
+                    </div>
+                </div>
+            </section>
+
+            <div style="text-align: center; padding: 60px 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 12px; margin-top: 60px;">
+                <h2 style="font-size: 2.5em; margin-bottom: 15px;">You've Got This! 🎉</h2>
+                <p style="font-size: 1.2em; opacity: 0.9;">180 gorgeous macarons, 3 sophisticated flavors, one amazing baker.</p>
+                <p style="margin-top: 20px; font-size: 1.1em;">Remember: Save your progress frequently using the button at the top!</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="timer-overlay" id="timerOverlay" onclick="dismissAlert()"></div>
+    <div class="timer-alert" id="timerAlert">
+        <div class="alert-icon">⏰</div>
+        <div class="alert-title">Timer Complete!</div>
+        <div class="alert-message" id="alertMessage">Your timer has finished.</div>
+        <button class="alert-btn" onclick="dismissAlert()">Got it!</button>
+    </div>
+
+    <div class="quick-timer-panel" id="quickTimerPanel">
+        <div class="quick-timer-header">
+            <span>⏱️ Quick Timer</span>
+            <button class="minimize-btn" onclick="toggleQuickTimer()">−</button>
+        </div>
+        <div class="quick-timer-content">
+            <div class="quick-timer-input">
+                <input type="number" id="quickMinutes" placeholder="Minutes" min="1" max="180" value="15">
+                <button class="timer-btn" onclick="startQuickTimer()">Start</button>
+            </div>
+            <div id="quickTimerDisplay" style="display: none;">
+                <div class="timer-container" data-timer-id="timer-quick" style="margin: 10px 0;">
+                    <div class="timer-display" id="display-timer-quick">15:00</div>
+                    <div class="timer-buttons">
+                        <button class="timer-btn" id="start-timer-quick" onclick="startTimer('timer-quick')">▶ Start</button>
+                        <button class="timer-btn" onclick="resetTimer('timer-quick')">↻ Reset</button>
+                    </div>
+                </div>
+            </div>
+            <div style="font-size: 0.9em; color: #666; margin: 10px 0;">Preset Timers:</div>
+            <div class="preset-timers">
+                <button class="preset-btn" onclick="setQuickTimer(10)">10 min</button>
+                <button class="preset-btn" onclick="setQuickTimer(15)">15 min</button>
+                <button class="preset-btn" onclick="setQuickTimer(25)">25 min</button>
+                <button class="preset-btn" onclick="setQuickTimer(30)">30 min</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer Management System
+        const timers = {};
+        let timerIdCounter = 0;
+
+        function createTimer(minutes, label) {
+            const timerId = `timer-${timerIdCounter++}`;
+            const totalSeconds = minutes * 60;
+            
+            timers[timerId] = {
+                totalSeconds: totalSeconds,
+                remainingSeconds: totalSeconds,
+                label: label,
+                intervalId: null,
+                isRunning: false
+            };
+
+            return timerId;
+        }
+
+        function startTimer(timerId) {
+            const timer = timers[timerId];
+            if (!timer) return;
+
+            // Toggle behavior - if running, pause it; if paused, start it
+            if (timer.isRunning) {
+                stopTimer(timerId);
+                return;
+            }
+
+            timer.isRunning = true;
+            updateTimerButton(timerId, true);
+
+            timer.intervalId = setInterval(() => {
+                timer.remainingSeconds--;
+                updateTimerDisplay(timerId);
+
+                if (timer.remainingSeconds <= 0) {
+                    stopTimer(timerId);
+                    showTimerAlert(timer.label);
+                    playTimerSound();
+                }
+                
+                // Auto-save timer state every 10 seconds
+                if (timer.remainingSeconds % 10 === 0) {
+                    saveProgress();
+                }
+            }, 1000);
+        }
+
+        function stopTimer(timerId) {
+            const timer = timers[timerId];
+            if (!timer) return;
+
+            clearInterval(timer.intervalId);
+            timer.isRunning = false;
+            updateTimerButton(timerId, false);
+        }
+
+        function resetTimer(timerId) {
+            const timer = timers[timerId];
+            if (!timer) return;
+
+            stopTimer(timerId);
+            timer.remainingSeconds = timer.totalSeconds;
+            updateTimerDisplay(timerId);
+        }
+
+        function updateTimerDisplay(timerId) {
+            const timer = timers[timerId];
+            const displayElement = document.getElementById(`display-${timerId}`);
+            
+            if (displayElement) {
+                const minutes = Math.floor(timer.remainingSeconds / 60);
+                const seconds = timer.remainingSeconds % 60;
+                displayElement.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+                
+                // Flash red when under 1 minute
+                if (timer.remainingSeconds < 60 && timer.remainingSeconds % 2 === 0) {
+                    displayElement.style.color = '#ef4444';
+                } else if (timer.remainingSeconds < 60) {
+                    displayElement.style.color = 'white';
+                }
+            }
+        }
+
+        function updateTimerButton(timerId, isRunning) {
+            const button = document.getElementById(`start-${timerId}`);
+            if (button) {
+                if (isRunning) {
+                    button.textContent = '⏸ Pause';
+                    button.classList.add('active');
+                } else {
+                    button.textContent = '▶ Start';
+                    button.classList.remove('active');
+                }
+            }
+        }
+
+        function showTimerAlert(label) {
+            document.getElementById('alertMessage').textContent = `${label} - Time's up!`;
+            document.getElementById('timerAlert').classList.add('show');
+            document.getElementById('timerOverlay').classList.add('show');
+            
+            // Also show browser notification if permission granted
+            if (Notification.permission === 'granted') {
+                new Notification('Macaron Timer Complete! ⏰', {
+                    body: `${label} - Time's up!`,
+                    icon: '⏰',
+                    requireInteraction: true
+                });
+            }
+        }
+
+        function dismissAlert() {
+            document.getElementById('timerAlert').classList.remove('show');
+            document.getElementById('timerOverlay').classList.remove('show');
+        }
+
+        function playTimerSound() {
+            // Create a simple beep sound using Web Audio API
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 800;
+            oscillator.type = 'sine';
+            
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        }
+
+        // Initialize timers on page load
+        window.addEventListener('load', () => {
+            // Create all timers first
+            createTimer(10, 'Almond Toasting');  // timer-0
+            createTimer(25, 'Juniper Infusion'); // timer-1
+            createTimer(25, 'Pink Peppercorn Syrup'); // timer-2
+            createTimer(30, 'Shell Resting'); // timer-3
+            createTimer(15, 'Baking Tray A'); // timer-4
+            createTimer(15, 'Baking Tray B'); // timer-5
+            createTimer(50, 'Tempering to Room Temp'); // timer-6
+            createTimer(10, 'Drying Almond Flour'); // timer-7
+            
+            // Find all timer containers and initialize their displays
+            document.querySelectorAll('.timer-container').forEach(container => {
+                const timerId = container.dataset.timerId;
+                if (timerId && timers[timerId]) {
+                    updateTimerDisplay(timerId);
+                }
+            });
+            
+            // Request notification permission
+            if ('Notification' in window && Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        });
+
+        // Quick Timer Functions
+        function startQuickTimer() {
+            const minutes = parseInt(document.getElementById('quickMinutes').value);
+            if (!minutes || minutes < 1) {
+                alert('Please enter a valid number of minutes');
+                return;
+            }
+
+            // Reset or create the quick timer
+            if (timers['timer-quick']) {
+                stopTimer('timer-quick');
+            }
+            
+            createTimer(minutes, 'Quick Timer');
+            const timerId = Object.keys(timers)[Object.keys(timers).length - 1];
+            timers['timer-quick'] = timers[timerId];
+            delete timers[timerId];
+            
+            updateTimerDisplay('timer-quick');
+            document.getElementById('quickTimerDisplay').style.display = 'block';
+            startTimer('timer-quick');
+        }
+
+        function setQuickTimer(minutes) {
+            document.getElementById('quickMinutes').value = minutes;
+            startQuickTimer();
+        }
+
+        function toggleQuickTimer() {
+            const panel = document.getElementById('quickTimerPanel');
+            const btn = event.target;
+            
+            if (panel.classList.contains('minimized')) {
+                panel.classList.remove('minimized');
+                btn.textContent = '−';
+            } else {
+                panel.classList.add('minimized');
+                btn.textContent = '+';
+            }
+        }
+    </script>
+
+    <script>
+        // Smooth scrolling for navigation
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Toggle batch completion
+        function toggleBatch(element) {
+            element.classList.toggle('completed');
+            saveProgress();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            const batchBoxes = document.querySelectorAll('.batch-box');
+            const progress = {
+                checkboxes: [],
+                batches: [],
+                timers: {}
+            };
+
+            checkboxes.forEach((checkbox, index) => {
+                progress.checkboxes.push({
+                    index: index,
+                    checked: checkbox.checked
+                });
+            });
+
+            batchBoxes.forEach((box, index) => {
+                progress.batches.push({
+                    index: index,
+                    completed: box.classList.contains('completed')
+                });
+            });
+
+            // Save timer states
+            Object.keys(timers).forEach(timerId => {
+                const timer = timers[timerId];
+                progress.timers[timerId] = {
+                    remainingSeconds: timer.remainingSeconds,
+                    isRunning: timer.isRunning
+                };
+            });
+
+            localStorage.setItem('macaronProgress', JSON.stringify(progress));
+            
+            // Show brief confirmation
+            if (event && event.target && event.target.classList.contains('nav-btn')) {
+                const originalText = event.target.textContent;
+                event.target.textContent = '✓ Saved!';
+                setTimeout(() => {
+                    event.target.textContent = originalText;
+                }, 1500);
+            }
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('macaronProgress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                const batchBoxes = document.querySelectorAll('.batch-box');
+
+                progress.checkboxes.forEach(item => {
+                    if (checkboxes[item.index]) {
+                        checkboxes[item.index].checked = item.checked;
+                    }
+                });
+
+                progress.batches.forEach(item => {
+                    if (batchBoxes[item.index] && item.completed) {
+                        batchBoxes[item.index].classList.add('completed');
+                    }
+                });
+
+                // Restore timer states
+                if (progress.timers) {
+                    Object.keys(progress.timers).forEach(timerId => {
+                        if (timers[timerId]) {
+                            const savedTimer = progress.timers[timerId];
+                            timers[timerId].remainingSeconds = savedTimer.remainingSeconds;
+                            updateTimerDisplay(timerId);
+                            
+                            // Don't auto-restart timers, but show their saved state
+                        }
+                    });
+                }
+            }
+        }
+
+        // Reset all progress
+        function resetProgress() {
+            if (confirm('Are you sure you want to reset all progress? This cannot be undone.')) {
+                localStorage.removeItem('macaronProgress');
+                const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                const batchBoxes = document.querySelectorAll('.batch-box');
+                
+                checkboxes.forEach(checkbox => checkbox.checked = false);
+                batchBoxes.forEach(box => box.classList.remove('completed'));
+                
+                // Reset all timers
+                Object.keys(timers).forEach(timerId => {
+                    resetTimer(timerId);
+                });
+                
+                alert('Progress reset! Starting fresh.');
+            }
+        }
+
+        // Update progress bar based on scroll
+        window.addEventListener('scroll', () => {
+            const windowHeight = window.innerHeight;
+            const documentHeight = document.documentElement.scrollHeight;
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollPercent = (scrollTop / (documentHeight - windowHeight)) * 100;
+            
+            document.getElementById('progressBar').style.width = scrollPercent + '%';
+        });
+
+        // Load progress when page loads
+        window.addEventListener('load', loadProgress);
+
+        // Auto-save every 30 seconds
+        setInterval(() => {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            if (Array.from(checkboxes).some(cb => cb.checked)) {
+                saveProgress();
+            }
+        }, 30000);
+    </script>
+</body>
+</html>
